@@ -1,0 +1,8 @@
+{
+  "scope": "带背压的单生产者字节管道，支持部分写入、排空和半关闭。",
+  "domain": "0..16 字节写入一个 8 字节管道，核对接收量和关闭后排空。",
+  "mutant": [
+    "    if p.closed { return -1; } let n = min(s.len, 8 - p.used); for i in n { p.data[p.used + i] = s[i]; } p.used += n; return n;",
+    "    if p.closed { return -1; } let n = min(s.len, 7 - p.used); for i in n { p.data[p.used + i] = s[i]; } p.used += n; return n;"
+  ]
+}
